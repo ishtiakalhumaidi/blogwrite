@@ -22,7 +22,7 @@ export default function DashboardLayout({
   user: React.ReactNode;
 }) {
   const userInfo = {
-    role: "admin",
+    role: "user",
   };
 
   return (
@@ -39,12 +39,12 @@ export default function DashboardLayout({
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
                 <BreadcrumbLink href="#">
-                  Building Your Application
+                  Dashboard
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+                <BreadcrumbPage>{userInfo.role}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
