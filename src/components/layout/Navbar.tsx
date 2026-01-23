@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/sheet";
 import Link from "next/link";
 import { ModeToggle } from "./ModeToggle";
+import { env } from "@/env";
 
 interface MenuItem {
   title: string;
@@ -166,6 +167,9 @@ const Navbar = ({
                     </Accordion>
 
                     <div className="flex flex-col gap-3">
+                      <Button asChild variant="outline">
+                        <Link href="/dashboard">Dashboard</Link>
+                      </Button>
                       <Button asChild variant="outline">
                         <Link href={auth.login.url}>{auth.login.title}</Link>
                       </Button>
