@@ -11,11 +11,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { BlogPost } from "@/types/blogpost.type";
+import Link from "next/link";
 
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Card className="group relative w-full overflow-hidden rounded-xl transition hover:shadow-lg pt-0">
-      
       {/* Image (flush to top) */}
       <div className="relative aspect-video overflow-hidden">
         <img
@@ -29,9 +29,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
 
         {/* Featured badge */}
         {post.isFeatured && (
-          <Badge className="absolute left-3 top-3 z-10">
-            Featured
-          </Badge>
+          <Badge className="absolute left-3 top-3 z-10">Featured</Badge>
         )}
       </div>
 
@@ -47,12 +45,8 @@ export function BlogCard({ post }: { post: BlogPost }) {
 
         {/* Tags */}
         <div className="flex flex-wrap gap-2 pt-1">
-          {post.tags?.map(tag => (
-            <Badge
-              key={tag}
-              variant="secondary"
-              className="text-xs capitalize"
-            >
+          {post.tags?.map((tag) => (
+            <Badge key={tag} variant="secondary" className="text-xs capitalize">
               #{tag}
             </Badge>
           ))}
@@ -60,9 +54,11 @@ export function BlogCard({ post }: { post: BlogPost }) {
       </CardHeader>
 
       <CardFooter className="pt-0">
-        <Button variant="outline" className="w-full">
-          Read Blog →
-        </Button>
+        <Link className="w-full" href={`/blogs/${post.id}`}>
+          <Button className="w-full" variant="outline">
+            Read Blog →
+          </Button>
+        </Link>
       </CardFooter>
     </Card>
   );
